@@ -5,6 +5,20 @@ All notable changes to `ng-hub-ui-ds` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [22.17.3] - 2026-12-21
+
+### Fixed
+
+- **Native controls follow the theme.** The themes did not set `color-scheme`, so under `dark` and
+  `terminal` the browser still drew selects, range sliders, date and colour inputs, plain buttons
+  and scrollbars in their light look. `dark` and `terminal` now declare `color-scheme: dark`; the
+  light themes (`base`, `light`, `bootstrap`, `sunset`, `forest`, `mono`, `glass`) declare
+  `color-scheme: light`, so a light section inside a dark page gets light controls back.
+- **Labels on the `terminal` secondary green read.** `#2f9d56` sat just under the lightness where
+  every `-on` rule switches to white, so secondary buttons and badges wrote white at 3.46:1. The
+  green is now `#36a85e` (OKLCH L 0.65): labels turn screen black, 6.6:1, in ds and in the
+  components that derive their own label colour.
+
 ## [22.17.2] - 2026-11-20
 
 ### Fixed

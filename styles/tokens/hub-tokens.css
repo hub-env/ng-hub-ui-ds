@@ -959,6 +959,11 @@
 :root,
 [data-theme=base],
 [data-theme=light] {
+  /* Tells the browser which palette native controls, scrollbars and the
+     default canvas should use; without it a dark theme still gets white
+     selects, sliders and form buttons. Light themes reset it so a light
+     subtree inside a dark page goes back to light controls. */
+  color-scheme: light;
   --hub-sys-color-primary: var(--hub-ref-color-blue-500, #0d6efd);
   --hub-sys-color-secondary: var(--hub-ref-color-gray-600, #6c757d);
   --hub-sys-color-success: var(--hub-ref-color-green-500, #198754);
@@ -995,6 +1000,7 @@
    variable, so the theme renders identically with Bootstrap absent.
    ============================================================ */
 [data-theme=bootstrap] {
+  color-scheme: light;
   --hub-sys-color-primary: #0d6efd;
   --hub-sys-color-success: #198754;
   --hub-sys-color-danger: #dc3545;
@@ -1041,6 +1047,7 @@
    Only redefine tokens that change between light and dark.
    ============================================================ */
 [data-theme=dark] {
+  color-scheme: dark;
   /* ----------------------------------------------------------
       Brand / action colors — dark variants
    ---------------------------------------------------------- */
@@ -1108,6 +1115,7 @@
    Warm, high-contrast palette for a branded editorial look.
    ============================================================ */
 [data-theme=sunset] {
+  color-scheme: light;
   --hub-sys-color-primary: #ea580c;
   --hub-sys-color-success: #16a34a;
   --hub-sys-color-danger: #dc2626;
@@ -1149,6 +1157,7 @@
    Green palette oriented to dashboard/data contexts.
    ============================================================ */
 [data-theme=forest] {
+  color-scheme: light;
   --hub-sys-color-primary: #15803d;
   --hub-sys-color-success: #22c55e;
   --hub-sys-color-danger: #b91c1c;
@@ -1187,6 +1196,7 @@
    Minimal monochrome palette for neutral demos and screenshots.
    ============================================================ */
 [data-theme=mono] {
+  color-scheme: light;
   --hub-sys-color-primary: #1f2937;
   --hub-sys-color-success: #374151;
   --hub-sys-color-danger: #4b5563;
@@ -1227,6 +1237,7 @@
    to blur. Glass over another theme is [data-hub-glass] on top of it.
    ============================================================ */
 [data-theme=glass] {
+  color-scheme: light;
   --hub-sys-glass-strength: 0.6;
   --hub-sys-glass-light-strength: 0.18;
   --hub-sys-page-backdrop:
@@ -1246,6 +1257,7 @@
    theme block above, so its own tokens take full control.
    ============================================================ */
 [data-theme=terminal] {
+  color-scheme: dark;
   /* ----------------------------------------------------------
       Square everything — terminals have no rounded corners
    ---------------------------------------------------------- */
@@ -1271,7 +1283,10 @@
   --hub-sys-color-warning: #ffb454;
   --hub-sys-color-info: #56e1e6;
   --hub-sys-color-ink: #d8ffe4;
-  --hub-sys-color-secondary: #2f9d56;
+  /* Every `-on` rule (ds and the components that derive their own) switches to white
+     below OKLCH L 0.62. The old #2f9d56 sat just under it (L 0.617), so its labels came out
+     white at 3.46:1. At L 0.65 the label turns screen black, 6.6:1, like the primary green. */
+  --hub-sys-color-secondary: #36a85e;
   --hub-sys-color-light: #0e150e;
   --hub-sys-color-dark: #050805;
   /* ----------------------------------------------------------

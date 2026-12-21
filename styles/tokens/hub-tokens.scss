@@ -784,6 +784,11 @@ $hub-accents-terminal: (
 :root,
 [data-theme='base'],
 [data-theme='light'] {
+	/* Tells the browser which palette native controls, scrollbars and the
+	   default canvas should use; without it a dark theme still gets white
+	   selects, sliders and form buttons. Light themes reset it so a light
+	   subtree inside a dark page goes back to light controls. */
+	color-scheme: light;
 	@include hub-color-accents($hub-accents);
 	--hub-sys-surface-page: var(--hub-ref-surface-1, #ffffff);
 	--hub-sys-surface-elevated: var(--hub-ref-surface-2, #f8f9fa);
@@ -813,6 +818,7 @@ $hub-accents-terminal: (
    ============================================================ */
 
 [data-theme='bootstrap'] {
+	color-scheme: light;
 	@include hub-color-accents($hub-accents-bootstrap);
 	--hub-sys-color-secondary: #6c757d;
 	--hub-sys-color-dark: #212529;
@@ -857,6 +863,7 @@ $hub-accents-terminal: (
    ============================================================ */
 
 [data-theme='dark'] {
+	color-scheme: dark;
 	/* ----------------------------------------------------------
      Brand / action colors — dark variants
   ---------------------------------------------------------- */
@@ -927,6 +934,7 @@ $hub-accents-terminal: (
    ============================================================ */
 
 [data-theme='sunset'] {
+	color-scheme: light;
 	@include hub-color-accents($hub-accents-sunset);
 	--hub-sys-color-secondary: #9a3412;
 	--hub-sys-color-dark: #431407;
@@ -966,6 +974,7 @@ $hub-accents-terminal: (
    ============================================================ */
 
 [data-theme='forest'] {
+	color-scheme: light;
 	@include hub-color-accents($hub-accents-forest);
 	--hub-sys-color-secondary: #3f6212;
 	--hub-sys-color-dark: #052e16;
@@ -1002,6 +1011,7 @@ $hub-accents-terminal: (
    ============================================================ */
 
 [data-theme='mono'] {
+	color-scheme: light;
 	@include hub-color-accents($hub-accents-mono);
 	--hub-sys-color-secondary: #4b5563;
 	--hub-sys-color-dark: #111827;
@@ -1040,6 +1050,7 @@ $hub-accents-terminal: (
    ============================================================ */
 
 [data-theme='glass'] {
+	color-scheme: light;
 	--hub-sys-glass-strength: 0.6;
 	--hub-sys-glass-light-strength: 0.18;
 	--hub-sys-page-backdrop:
@@ -1060,6 +1071,7 @@ $hub-accents-terminal: (
    ============================================================ */
 
 [data-theme='terminal'] {
+	color-scheme: dark;
 	/* ----------------------------------------------------------
      Square everything — terminals have no rounded corners
   ---------------------------------------------------------- */
@@ -1083,7 +1095,10 @@ $hub-accents-terminal: (
 	--hub-sys-emphasis-lightness-max: 1;
 	@include hub-color-accents($hub-accents-terminal);
 	--hub-sys-color-ink: #d8ffe4;
-	--hub-sys-color-secondary: #2f9d56;
+	/* Every `-on` rule (ds and the components that derive their own) switches to white
+	   below OKLCH L 0.62. The old #2f9d56 sat just under it (L 0.617), so its labels came out
+	   white at 3.46:1. At L 0.65 the label turns screen black, 6.6:1, like the primary green. */
+	--hub-sys-color-secondary: #36a85e;
 	--hub-sys-color-light: #0e150e;
 	--hub-sys-color-dark: #050805;
 
